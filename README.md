@@ -1,6 +1,6 @@
 # Last Light
 
-**Play in the browser:** https://claude.ai/artifact/WuBz8699dxLKAGaHb13Fmz
+**Play in the browser:** https://darkstalkermap-prog.github.io/Last-Light/
 
 A single-screen 2D roguelite where you keep a lighthouse. The brighter you burn the lamp, the more ships you guide in for coin, and the more it draws up out of the sea.
 
@@ -115,3 +115,7 @@ The save file is `user://last_light_save.json`. The harness never writes to it.
 ![Dusk](docs/04_dusk.jpg)
 ![Night](docs/06_night_busy.jpg)
 ![The Eye Below](docs/09_boss_gaze.jpg)
+
+## Web build
+
+The `docs/` folder holds the Godot web export served by GitHub Pages. To refresh it, export the `Web` preset to `build/web/index.html` and copy the files into `docs/`.
