@@ -1,5 +1,7 @@
 # Last Light
 
+**Play in the browser:** https://claude.ai/artifact/WuBz8699dxLKAGaHb13Fmz
+
 A single-screen 2D roguelite where you keep a lighthouse. The brighter you burn the lamp, the more ships you guide in for coin, and the more it draws up out of the sea.
 
 Built in **Godot 4.3** (GDScript, Compatibility renderer), from the game design document.
