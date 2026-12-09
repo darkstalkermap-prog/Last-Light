@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "steamer"
+display_name = "Passenger steamer"
+plural = "steamers"
+first_night = 4
+hull = 4.0
+travel_time = 40.0
+speed_label = "Very slow"
+pay = 60
+special = "steamer"
+art = "steamer"
+radius = 62.0
+weight = 1.4
+horn = true
+max_per_night = 2
+description = "On screen for 40 seconds. If it wrecks, Harbor trust drops by 2 instead of 1."

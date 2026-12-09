@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "hullbreaker"
+display_name = "Hull-breaker"
+plural = "Hull-breakers"
+first_night = 4
+nerve = 40.0
+speed = 58.0
+speed_label = "Medium"
+fuel_loss = 0.0
+cost = 10.0
+pack = 1
+behavior = "hullbreaker"
+art = "hullbreaker"
+radius = 36.0
+cue = "surface"
+weight = 1.5
+description = "Ignores the tower. Latches onto a ship and removes 1 Hull every 3 seconds."

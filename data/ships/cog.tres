@@ -1,0 +1,19 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "cog"
+display_name = "Merchant cog"
+plural = "cogs"
+first_night = 1
+hull = 2.0
+travel_time = 25.0
+speed_label = "Medium"
+pay = 25
+special = ""
+art = "cog"
+radius = 46.0
+weight = 4.0
+description = "The standard ship."

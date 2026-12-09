@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "gull"
+display_name = "Lamp gull"
+plural = "Lamp gulls"
+first_night = 2
+nerve = 12.0
+speed = 150.0
+speed_label = "Fast, flying"
+fuel_loss = 5.0
+cost = 3.0
+pack = 1
+behavior = "gull"
+art = "gull"
+radius = 24.0
+cue = "gull"
+weight = 2.5
+description = "Dives at the lamp room from above. Forces the beam upward, away from the water."

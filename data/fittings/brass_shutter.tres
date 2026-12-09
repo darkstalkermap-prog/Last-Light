@@ -1,0 +1,13 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/fitting_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "brass_shutter"
+display_name = "Brass shutter"
+price = 70
+starter = true
+cooldown = 8.0
+short = "Shutter flash stuns"
+description = "Releasing the shutter fires a flash that stuns all creatures for 1.5 seconds. 8-second cooldown."

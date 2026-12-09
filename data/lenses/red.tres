@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/lens_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "red"
+display_name = "Red glass"
+cone_deg = 12.0
+damage_mult = 0.0
+guide_mult = 0.0
+price = 110
+starter = false
+short = "Ships blind to it; creatures flee"
+description = "12° red cone. Ships cannot see it at all. Creatures take no damage but flee from it at double speed."

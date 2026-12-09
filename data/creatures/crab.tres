@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "crab"
+display_name = "Skitter crab"
+plural = "Skitter crabs"
+first_night = 1
+nerve = 8.0
+speed = 44.0
+speed_label = "Fast"
+fuel_loss = 5.0
+cost = 2.0
+pack = 4
+behavior = "walker"
+art = "crab"
+radius = 16.0
+cue = "crabs"
+weight = 2.5
+description = "Arrive in packs of 4 and spread out, so one sweep cannot hold them all."

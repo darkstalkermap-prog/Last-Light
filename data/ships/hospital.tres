@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "hospital"
+display_name = "Hospital ship"
+plural = "hospital ships"
+first_night = 3
+hull = 2.0
+travel_time = 32.0
+speed_label = "Slow"
+pay = 0
+special = "hospital"
+art = "hospital"
+radius = 50.0
+weight = 0.9
+max_per_night = 1
+description = "Pays nothing. Grants a Blessing: a random free fitting that cannot be sold."

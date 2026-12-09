@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/lens_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "needle"
+display_name = "Needle lens"
+cone_deg = 4.0
+damage_mult = 2.5
+guide_mult = 1.0
+price = 110
+starter = true
+short = "4° beam, 250% burn"
+description = "4° cone. 250% damage. Very hard to keep on a moving ship."

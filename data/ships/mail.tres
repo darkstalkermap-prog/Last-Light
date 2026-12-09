@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "mail"
+display_name = "Mail packet"
+plural = "mail packets"
+first_night = 2
+hull = 1.0
+travel_time = 20.0
+speed_label = "Fast"
+pay = 15
+special = "mail"
+art = "mail"
+radius = 34.0
+weight = 1.2
+max_per_night = 1
+description = "Delivers mail: one logbook page and one free shop reroll."

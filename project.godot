@@ -1,0 +1,33 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="Last Light"
+config/description="A single-screen roguelite about keeping a lighthouse."
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+config/icon="res://art/icon.svg"
+
+[autoload]
+
+DB="*res://scripts/db.gd"
+MetaState="*res://scripts/meta_state.gd"
+RunState="*res://scripts/run_state.gd"
+Sfx="*res://scripts/audio.gd"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1600
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.043, 0.063, 0.125, 1)
+anti_aliasing/quality/msaa_2d=2

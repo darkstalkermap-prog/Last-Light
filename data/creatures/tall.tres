@@ -1,0 +1,23 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "tall"
+display_name = "The Tall One"
+plural = "Tall Ones"
+first_night = 5
+nerve = 1.0
+speed = 11.0
+speed_label = "Slow"
+fuel_loss = 30.0
+cost = 25.0
+pack = 1
+behavior = "tall"
+art = "tall"
+radius = 46.0
+cue = ""
+weight = 0.0
+burnable = false
+description = "Only moves while it is unlit. Cannot be burned away, only held in place. One per night at most."

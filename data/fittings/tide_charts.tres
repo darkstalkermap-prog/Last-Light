@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/fitting_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "tide_charts"
+display_name = "Tide charts"
+price = 45
+starter = false
+short = "Exact wave forecast"
+description = "The dusk forecast shows the exact wave composition."
