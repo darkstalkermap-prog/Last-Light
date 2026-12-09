@@ -191,6 +191,7 @@ for f in fittings:
 
 # --------------------------------------------------------------- balance
 balance = dict(
+    west_ship_delta=-2, west_reef_mult=0.7, west_budget_mult=1.2,
     nights=[
         dict(name="The Shallows", ships=5, budget=20.0, new="Drowned, skitter crabs, skiffs and cogs"),
         dict(name="The Kelp Line", ships=6, budget=32.0, new="Lamp gulls, fog banks, mail packet, whaler"),

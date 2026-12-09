@@ -286,8 +286,15 @@ func paint_island(ci: CanvasItem, reflection: bool) -> void:
 	if flood > 0.0:
 		var cols := sea_colors()
 		var level := w - 52.0 * flood
-		Art.poly(ci, [Vector2(380, level), Vector2(1160, level), Vector2(1160, w + 10), Vector2(380, w + 10)], Color(cols[1].lightened(0.08), 0.82))
-		ci.draw_line(Vector2(380, level), Vector2(1160, level), Color(0.8, 0.95, 1.0, 0.4), 2.0)
+		var far: Color = cols[0].lerp(cols[1], (level - DB.HORIZON) / 490.0)
+		var near: Color = cols[0].lerp(cols[1], (w + 10.0 - DB.HORIZON) / 490.0)
+		far.a = 0.94
+		near.a = 0.94
+		ci.draw_polygon(PackedVector2Array([Vector2(400, level), Vector2(1140, level), Vector2(1140, w + 10), Vector2(400, w + 10)]),
+			PackedColorArray([far, far, near, near]))
+		for i in 9:
+			var fx := 430.0 + i * 82.0 + sin(t * 0.9 + i) * 16.0
+			ci.draw_line(Vector2(fx, level + 2 + (i % 3) * 9), Vector2(fx + 60, level + 2 + (i % 3) * 9), Color(0.8, 0.95, 1.0, 0.22), 2.0)
 
 
 func _tower(ci: CanvasItem, cx: float) -> void:

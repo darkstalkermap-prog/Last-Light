@@ -34,6 +34,7 @@ func _run() -> void:
 		"night": await _night()
 		"shots": await _shots()
 		"run": await _full_run()
+		"boss": await _boss_log()
 		_: main.goto("title")
 
 
@@ -125,30 +126,29 @@ func _shots() -> void:
 	await shot("08_sheet")
 	sheet.queue_free()
 	# boss
-	_start(7, {"fuel": 90})
+	_start(7, {"fuel": 100})
 	main.goto("night")
 	night = main.current
 	Engine.time_scale = 8.0
-	await wait(40.0)
-	RunState.fuel = 100.0
-	await wait(32.0)
+	await wait(8.2)
 	Engine.time_scale = 1.0
-	await wait(0.3)
+	RunState.fuel = 100.0
+	night.beam.angle = 1.0
+	await wait(2.6)
 	await shot("09_boss_gaze")
-	Engine.time_scale = 8.0
-	night.boss.phase_t = 44.0
-	RunState.fuel = 100.0
-	await wait(9.0)
-	Engine.time_scale = 1.0
-	await wait(0.2)
+	night.boss._set_phase(2)
+	await wait(3.0)
+	await shot("10_boss_dark")
+	await wait(4.0)
 	await shot("10_boss_blink")
 	night.boss.hits = 3
 	night.boss._set_phase(3)
 	RunState.fuel = 100.0
 	Engine.time_scale = 8.0
-	await wait(8.0)
+	await wait(1.6)
 	Engine.time_scale = 1.0
-	await wait(0.2)
+	RunState.fuel = 100.0
+	await wait(0.3)
 	await shot("11_boss_rise")
 	RunState.fuel = 0.4
 	await wait(2.2)
@@ -193,21 +193,70 @@ func _shots() -> void:
 
 
 func _full_run() -> void:
-	Engine.time_scale = 8.0
 	Sfx.enabled = false
-	_start(1)
-	var guard := 0
-	while guard < 40:
-		guard += 1
-		main.goto("night")
-		await main.current.finished
-		var ln: Dictionary = RunState.last_night
-		print("night %d: saved %d lost %d fuel left %.0f coin %d died %s boss %s" % [int(ln.night), int(ln.saved), int(ln.lost), RunState.fuel, RunState.coin, str(ln.died), str(ln.boss)])
-		if RunState.over:
+	var runs := 1
+	var buy := true
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--runs="):
+			runs = int(a.trim_prefix("--runs="))
+		if a == "--nobuy":
+			buy = false
+	var wins := 0
+	var reached: Array = []
+	for r in runs:
+		RunState.start_run("standard", 0, "fresnel", "")
+		var guard := 0
+		while guard < 40:
+			guard += 1
+			_bot_day(buy)
+			main.goto("night")
+			await main.current.finished
+			var ln: Dictionary = RunState.last_night
+			print("  night %d %s: saved %d lost %d burned %.0f door %d fuel %.0f coin %d cracks %d fit %s" % [int(ln.night), RunState.forecast().weather if not RunState.over else "", int(ln.saved), int(ln.lost),
+				float(ln.fuel_burned), int(ln.door_hits), RunState.fuel, RunState.coin, RunState.cracks, str(RunState.equipped())])
+			if RunState.over:
+				break
+		if RunState.won:
+			wins += 1
+		reached.append(int(RunState.last_night.night))
+		print("run %d over. won=%s nights=%d saved=%d glass=%d" % [r + 1, str(RunState.won), int(RunState.stats.nights), int(RunState.stats.saved), int(RunState.stats.glass)])
+	print("SUMMARY wins %d / %d   last night reached %s" % [wins, runs, str(reached)])
+	get_tree().quit()
+
+
+## A plain, sensible day: fix cracks, top up oil, buy what is affordable.
+func _bot_day(buy: bool) -> void:
+	RunState.wick = 1
+	RunState.lane = "east"
+	while RunState.ap > 0 and RunState.cracks > 0:
+		RunState.act_repair()
+	while RunState.ap > 0 and RunState.open_wrecks().size() > 0:
+		RunState.act_salvage()
+	var need := 75.0 if not RunState.is_boss_night() else 100.0
+	while RunState.ap > 0 and RunState.fuel < RunState.tank() - 10.0:
+		RunState.act_kelp()
+	if RunState.ap > 0:
+		RunState.act_tend()
+	if RunState.fuel < need:
+		RunState.buy_oil(int(ceil(need - RunState.fuel)))
+	if buy:
+		var offers: Array = RunState.shop.fittings
+		for i in offers.size():
+			if RunState.equipped().size() < 3 and RunState.coin - int(offers[i].price) >= 30:
+				RunState.buy_fitting(i)
+	RunState.buy_oil(100)
+
+
+func _boss_log() -> void:
+	Sfx.enabled = false
+	_start(7, {"fuel": 100})
+	main.goto("night")
+	var night: Node = main.current
+	night.autoplay = true
+	while is_instance_valid(night) and not night.ended:
+		await wait(10.0)
+		if not is_instance_valid(night):
 			break
-		RunState.begin_day()
-		RunState.buy_oil(100)
-		while RunState.ap > 0 and RunState.act_kelp():
-			pass
-	print("run over. won=", RunState.won, " glass=", RunState.stats.glass)
+		print("t=%3.0f phase %d blink %s hits %d fuel %.0f door %d creatures %d" % [night.time, night.boss.phase, night.boss.blink, night.boss.hits, RunState.fuel, night.door_hits, night.creatures().size()])
+	print("won=", RunState.won)
 	get_tree().quit()

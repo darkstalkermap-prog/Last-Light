@@ -262,6 +262,10 @@ func _build() -> void:
 	var st := UI.panel(root, Rect2(30, 982, 540, 70), false)
 	UI.label(st, "Tower: %s" % ("sound" if RunState.cracks == 0 else "%d crack%s" % [RunState.cracks, "" if RunState.cracks == 1 else "s"]), Vector2(24, 18), 22)
 	UI.label(st, "Harbor trust: %d ships" % RunState.harbor_trust(), Vector2(250, 18), 22, UI.TEXT, false, 266, HORIZONTAL_ALIGNMENT_RIGHT)
+	if RunState.fuel <= 0.0 and RunState.ap <= 0 and RunState.coin < RunState.oil_price():
+		RunState.fuel = 5.0
+		message = "You scrape five units of oil from the lamp's own reservoir."
+		call_deferred("_build")
 	var ready := RunState.fuel > 0.0
 	var go := UI.button(root, "WAIT FOR DUSK", Rect2(1320, 904, 570, 118), func(): main.goto("dusk"), 36)
 	go.disabled = not ready

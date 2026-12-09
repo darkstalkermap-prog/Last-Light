@@ -129,10 +129,13 @@ func _creature(parent: Control, id: String) -> void:
 func _paint_creature(ci: CanvasItem, c: Resource, seen: bool) -> void:
 	ci.draw_style_box(UI.box(Color(0.05, 0.09, 0.14, 0.9), Color(UI.GOLD, 0.3), 2, 6), Rect2(Vector2.ZERO, ci.size))
 	var lit := (0.55 + 0.45 * sin(t * 1.2)) if seen else 0.0
-	var s := 2.2
-	var origin := Vector2(220, 430)
+	var s := 4.2
+	var origin := Vector2(220, 440)
+	if c.id == "crab":
+		s = 7.0
 	match c.behavior:
-		"tall": s = 1.5
+		"siren": s = 3.6
+		"tall": s = 1.6
 		"fog":
 			s = 1.3
 			origin = Vector2(220, 260)

@@ -71,7 +71,7 @@ func _build() -> void:
 		var b := UI.button(lp, lanes[i][1], Rect2(128 + i * 216, 18, 204, 54), _choose.bind("lane", lanes[i][0]), 22, false)
 		UI.mark(b, RunState.lane == lanes[i][0])
 		_keep_focus(b, "lane_" + lanes[i][0])
-	var lane_note := "More ships, more reefs." if RunState.lane == "east" else "Deeper water. A longer road round the Rock."
+	var lane_note := "More ships, more reefs." if RunState.lane == "east" else "Fewer ships, shorter reefs. Deeper water: more comes out of it."
 	UI.label(lp, lane_note, Vector2(128, 86), 18, UI.DIM)
 	# ---- tide charts
 	if RunState.fit("tide_charts"):
@@ -114,7 +114,7 @@ func _build() -> void:
 		UI.rule(b, Vector2(30, 82), 404)
 		var burn := float(w.burn) * float(DB.bal.night_length) * (0.8 if RunState.fit("whale_oil") else 1.0) * float(DB.lenses[RunState.lens].fuel_mult)
 		var rows := [["Fuel burned", "%d" % int(round(burn))], ["Ships tonight", "%d" % RunState.ship_count(i)],
-			["Creatures", "×%.1f" % float(w.budget)], ["Burn damage", "×%.1f" % float(w.damage)]]
+			["Creatures", "×%.1f" % RunState.wick_budget(i)], ["Burn damage", "×%.1f" % float(w.damage)]]
 		for r in rows.size():
 			UI.label(b, rows[r][0], Vector2(30, 100 + r * 46), 23, UI.DIM)
 			UI.label(b, rows[r][1], Vector2(234, 98 + r * 46), 26, UI.TEXT, false, 200, HORIZONTAL_ALIGNMENT_RIGHT)

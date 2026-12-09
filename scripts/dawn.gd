@@ -84,5 +84,4 @@ func _ready() -> void:
 
 
 func _next() -> void:
-	RunState.begin_day()
 	main.goto("day")

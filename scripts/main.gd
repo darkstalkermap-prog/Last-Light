@@ -57,5 +57,19 @@ func goto(screen: String) -> void:
 	fade.color.a = 1.0
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if not event.is_action_pressed("pause"):
+		return
+	match state:
+		"day", "dusk":
+			# leaving mid-day keeps the day as it stands
+			MetaState.saved_run = RunState.to_dict()
+			MetaState.save_game()
+			goto("title")
+		"setup", "island", "logbook", "settings":
+			MetaState.save_game()
+			goto("title")
+
+
 func _process(delta: float) -> void:
 	fade.color.a = move_toward(fade.color.a, 0.0, delta * 2.2)

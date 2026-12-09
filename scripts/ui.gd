@@ -61,18 +61,22 @@ static func panel(parent: Node, rect: Rect2, strong: bool = true) -> Panel:
 
 static func label(parent: Node, text: String, pos: Vector2, size: int = 26, color: Color = TEXT, title: bool = false, width: float = 0.0, align: int = HORIZONTAL_ALIGNMENT_LEFT) -> Label:
 	var l := Label.new()
-	l.text = text
 	l.position = pos
 	l.add_theme_font_override("font", serif() if title else sans())
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if width > 0.0:
+		# the width has to be fixed before the text arrives, or the label keeps
+		# the width of the unwrapped line
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		l.horizontal_alignment = align
 		l.custom_minimum_size = Vector2(width, 0)
 		l.size = Vector2(width, 0)
+	l.text = text
 	parent.add_child(l)
+	if width > 0.0:
+		l.size.x = width
 	return l
 
 

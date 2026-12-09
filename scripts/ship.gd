@@ -46,6 +46,8 @@ func setup(p_night: Node, p_data: Resource, p_lane: String) -> void:
 	speed = length / float(data.travel_time)
 	reefs = DB.LANES[lane]["reefs"]
 	zone_half = length / 25.0 * float(DB.bal.reef_zone_seconds) * 0.5
+	if lane == "west":
+		zone_half *= float(DB.bal.west_reef_mult)
 	hull = float(data.hull)
 	t = randf() * 10.0
 	_place()

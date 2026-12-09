@@ -68,6 +68,8 @@ var stains: Array = []
 var banner := {}
 var autoplay := false
 var bot_flick := 0.0
+var bot_target: Node
+var bot_slack := 99.0
 var wave_seen := 0
 var hint_t := 0.0
 
@@ -203,7 +205,7 @@ func report_ship(ship: Node, outcome: String) -> void:
 func lose_fuel(amount: float, at: Vector2, shake_it: bool) -> void:
 	if ended:
 		return
-	RunState.fuel -= amount
+	RunState.fuel = maxf(0.0, RunState.fuel - amount)
 	float_text(at, "−%d fuel" % int(round(amount)), UI.BAD)
 	if shake_it:
 		shake(0.2)
@@ -669,39 +671,71 @@ func _bot(delta: float) -> float:
 	if boss != null and boss.phase >= 2 and boss.vulnerable():
 		focus = true
 		return (boss.pupil_pos() - DB.LAMP).angle()
-	var best := -1.0
-	var target := DB.LAMP + Vector2(400, 300)
+	# Work on whatever has the least slack: seconds left before it is too
+	# late, minus the seconds of beam it still needs.
+	var best := 1e9
+	var pick: Node = null
+	var target := DB.LAMP + Vector2(500, 380)
+	var dps := float(DB.bal.burn_damage) * damage_mult() * float(beam.lens.damage_mult)
+	var turn := deg_to_rad(float(DB.bal.turn_speed_deg))
 	for c in creatures():
-		if c.state != "active":
+		if not c.alive():
 			continue
-		var score := 0.0
+		var p: Vector2 = c.target_point()
+		var need: float = float(c.nerve) / maxf(dps, 0.1) + absf(angle_difference(beam.angle, (p - DB.LAMP).angle())) / turn + 0.4
+		var slack := 99.0
+		var wait_t: float = c.timer if c.state == "surfacing" else 0.0
 		match c.behavior:
-			"walker": score = 1000.0 - absf(c.path_x - c.goal_x)
-			"gull": score = 950.0 if c.dive else 300.0
-			"tentacle": score = 300.0 + 700.0 * c.grown
-			"hullbreaker": score = 780.0 if c.latched else 260.0
-			"siren": score = 280.0
-			"moth": score = 640.0 if c.scatter > 0.0 else 0.0
-			"tall": score = 700.0 if absf(c.path_x - c.goal_x) < 220.0 else 0.0
-			"fog": score = 180.0
-		if score > best:
-			best = score
-			target = c.target_point()
+			"walker": slack = wait_t + absf(c.path_x - c.goal_x) / (float(c.data.speed) * c.pace) - need
+			"gull": slack = wait_t + (0.0 if c.dive else c.hover) + c.position.distance_to(DB.LAMP) / float(c.data.speed) - need
+			"tentacle": slack = wait_t + (1.0 - c.grown) * 7.0 - need
+			"hullbreaker": slack = (0.5 if c.latched else 4.0)
+			"siren": slack = 7.0
+			"moth": slack = 1.0 if c.scatter > 0.0 else 99.0
+			"tall": slack = maxf(absf(c.path_x - c.goal_x) / float(c.data.speed) - 4.0, 0.0) + 2.5
+			"fog": slack = 9.0
+		if c.state == "surfacing" and c.behavior != "walker":
+			slack += 2.0
+		if c == bot_target:
+			slack -= 1.5         # stay on a target rather than letting its Nerve grow back
+		if slack < best:
+			best = slack
+			target = p
+			pick = c
 	for s in ships():
 		if not s.sailing():
 			continue
-		var score := 0.0
+		var p: Vector2 = s.aim_point()
+		var swing := absf(angle_difference(beam.angle, (p - DB.LAMP).angle())) / turn
+		var slack := 99.0
+		var guide: float = maxf(float(DB.color_info(beam.color).guide) * float(beam.lens.guide_mult), 0.05)
 		if s.is_ghost():
-			score = 420.0
-		elif s.data.special == "smuggler":
-			score = 880.0 if (s.in_reef and s.bearing < 55.0 and s.smuggle_lit < 2.7) else 0.0
-		elif s.bearing < 85.0:
-			score = 900.0 if s.in_reef else 560.0
-			if s.bearing < 50.0 and s.in_reef:
-				score = 990.0
-		if score > best:
-			best = score
-			target = s.aim_point()
+			slack = (s.length - s.progress) / s.speed - (3.0 - s.ghost_hold) - swing - 1.5
+		else:
+			var next_reef := 1e9
+			for r in s.reefs:
+				var start: float = float(r) * s.length - s.zone_half
+				var finish: float = float(r) * s.length + s.zone_half
+				if s.progress < finish:
+					next_reef = minf(next_reef, maxf(start - s.progress, 0.0))
+			var until_reef: float = next_reef / s.speed
+			var fill: float = maxf(0.0, 100.0 - s.bearing) / (float(DB.bal.bearing_gain) * guide)
+			if next_reef >= 1e8:
+				slack = 99.0
+			elif s.data.special == "smuggler":
+				if s.smuggle_lit < 2.75 and s.bearing < 56.0 and until_reef < 0.2:
+					slack = -1.0
+			elif s.in_reef:
+				slack = (s.bearing - 62.0) / float(DB.bal.bearing_loss) - swing
+			else:
+				slack = until_reef - fill - swing - 0.6
+		if s == bot_target:
+			slack -= 0.8
+		if slack < best:
+			best = slack
+			target = p
+			pick = s
+	bot_target = pick
 	var a := (target - DB.LAMP).angle()
 	if boss != null and boss.phase == 1:
 		a += sin(time * 2.4) * 0.22        # never let the beam rest under the Gaze

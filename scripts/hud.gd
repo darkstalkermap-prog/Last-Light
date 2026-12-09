@@ -59,7 +59,7 @@ func _fuel() -> void:
 	for i in range(1, 4):
 		var x := tube.position.x + tube.size.x * i / 4.0
 		draw_line(Vector2(x, tube.position.y + 4), Vector2(x, tube.end.y - 4), Color(0.02, 0.03, 0.06, 0.6), 2.0)
-	_text(Vector2(396, 76), str(int(ceil(RunState.fuel))), 30, UI.TEXT if not low else UI.BAD)
+	_text(Vector2(396, 76), str(maxi(0, int(ceil(RunState.fuel)))), 30, UI.TEXT if not low else UI.BAD)
 
 
 func _clock() -> void:
@@ -165,5 +165,5 @@ func _banner() -> void:
 		var a := clampf(26.0 - night.hint_t, 0.0, 1.0) * 0.85
 		_centered(960, 1000, "Aim with the mouse.  Light ships before the reefs, burn back what comes ashore.", 22, Color(UI.TEXT, a), false)
 		_centered(960, 1032, "Hold left button: Focus     Hold right button or Space: Shutter     Q / E: light colour", 19, Color(UI.DIM, a * 0.7), false)
-	if night.crack_off:
+	if night.crack_off and night.ending == "":
 		_centered(960, 290, "the lamp gutters", 20, Color(UI.BAD, 0.8), false)

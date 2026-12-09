@@ -400,7 +400,8 @@ func ship_count(w: int = -1) -> int:
 	if w < 0:
 		w = wick
 	var info := night_info()
-	return maxi(int(DB.bal.trust_min_ships), int(info.ships) + trust + int(DB.wick(w).ships))
+	var lane_delta := int(DB.bal.west_ship_delta) if lane == "west" else 0
+	return maxi(int(DB.bal.trust_min_ships), int(info.ships) + trust + int(DB.wick(w).ships) + lane_delta)
 
 
 func harbor_trust() -> int:
@@ -415,7 +416,12 @@ func ship_list(w: int = -1) -> Array:
 func budget(w: int = -1) -> float:
 	if w < 0:
 		w = wick
-	return float(forecast().budget) * float(DB.wick(w).budget)
+	return float(forecast().budget) * wick_budget(w)
+
+
+## Creature budget multiplier from the wick and the lane.
+func wick_budget(w: int) -> float:
+	return float(DB.wick(w).budget) * (float(DB.bal.west_budget_mult) if lane == "west" else 1.0)
 
 
 ## The creatures of each wave for a wick setting: [[wave 1], [wave 2], [wave 3], [trickle]].
@@ -423,7 +429,7 @@ func waves_for(w: int = -1) -> Array:
 	if w < 0:
 		w = wick
 	var fc := forecast()
-	var mult := float(DB.wick(w).budget)
+	var mult := wick_budget(w)
 	var shares: Array = DB.bal.wave_shares.duplicate()
 	shares.append(DB.bal.trickle_share)
 	var out: Array = []
@@ -503,7 +509,7 @@ func _make_forecast() -> Dictionary:
 	var used := {}
 	var waves: Array = []
 	for i in 4:
-		var cap: float = base * 1.5 * float(shares[i])
+		var cap: float = base * 1.5 * float(DB.bal.west_budget_mult) * float(shares[i])
 		var spent := 0.0
 		var wave: Array = []
 		if i == 1 and talls >= 1:
@@ -628,7 +634,7 @@ func finish_night(result: Dictionary) -> void:
 		coin += income
 		stats.nights += 1
 		if lost == 0:
-			trust = mini(trust + 1, 4)
+			trust = mini(trust + 1, 3)
 		else:
 			trust = maxi(trust - trust_loss, -6)
 	else:
@@ -650,7 +656,7 @@ func finish_night(result: Dictionary) -> void:
 		end_run(true)
 	else:
 		night += 1
-		MetaState.save_game()
+		begin_day()             # the run is parked here: leaving now resumes at this day
 
 
 func end_run(victory: bool) -> void:

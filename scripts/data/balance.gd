@@ -43,6 +43,9 @@ extends Resource
 @export var siren_range := 520.0
 @export var hullbreaker_interval := 3.0
 @export var trust_min_ships := 2
+@export var west_ship_delta := -2       # the west lane: fewer ships...
+@export var west_reef_mult := 0.7       # ...shorter reefs...
+@export var west_budget_mult := 1.2     # ...and deeper water, so more comes out of it
 
 @export_group("Fuel and economy")
 @export var tank_start := 100.0
