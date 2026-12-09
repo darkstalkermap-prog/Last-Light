@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/fitting_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "harbor_bell"
+display_name = "Harbor bell"
+price = 60
+starter = false
+needs_building = "bell_tower"
+active = true
+uses = 2
+short = "Ships hold 5 s"
+description = "Press to make all ships hold position for 5 seconds. 2 uses per night."

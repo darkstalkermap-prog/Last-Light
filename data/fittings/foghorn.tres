@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/fitting_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "foghorn"
+display_name = "Foghorn"
+price = 65
+starter = false
+needs_building = "bell_tower"
+active = true
+uses = 3
+short = "Push creatures back"
+description = "Press to push every creature back 3 seconds of travel. 3 uses per night."

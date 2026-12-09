@@ -1,0 +1,23 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fog"
+display_name = "Fog bank"
+plural = "Fog banks"
+first_night = 2
+nerve = 4.0
+speed = 13.0
+speed_label = "Drifting"
+fuel_loss = 0.0
+cost = 5.0
+pack = 1
+behavior = "fog"
+art = "fog"
+radius = 105.0
+cue = ""
+weight = 1.6
+burnable = false
+description = "Cannot be burned. Blocks the beam. Clears after 4 seconds of beam, or 1 second of blue light."

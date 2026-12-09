@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/lens_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "wide"
+display_name = "Wide glass"
+cone_deg = 30.0
+damage_mult = 0.5
+guide_mult = 1.0
+price = 90
+starter = true
+short = "30° beam, 50% burn, slows"
+description = "30° cone. 50% damage, but lit creatures move 40% slower."

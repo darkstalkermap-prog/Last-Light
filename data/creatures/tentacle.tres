@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "tentacle"
+display_name = "Tentacle"
+plural = "Tentacles"
+first_night = 99
+nerve = 25.0
+speed = 1.0
+speed_label = "Slow"
+fuel_loss = 10.0
+cost = 0.0
+pack = 1
+behavior = "tentacle"
+art = "tentacle"
+radius = 40.0
+cue = "surface"
+weight = 0.0
+description = "A limb of the Eye Below. Burn it back before it reaches the tower."

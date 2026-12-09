@@ -1,0 +1,12 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/fitting_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "iron_door"
+display_name = "Iron door"
+price = 65
+starter = true
+short = "Turns away the first"
+description = "The first creature to reach the door each night is turned away."

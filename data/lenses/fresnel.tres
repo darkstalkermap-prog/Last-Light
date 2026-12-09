@@ -1,0 +1,15 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/lens_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "fresnel"
+display_name = "Keeper's Fresnel"
+cone_deg = 12.0
+damage_mult = 1.0
+guide_mult = 1.0
+price = 0
+starter = true
+short = "12° beam, no drawbacks"
+description = "The starting lens. No drawbacks."

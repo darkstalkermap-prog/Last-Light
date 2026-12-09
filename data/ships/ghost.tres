@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "ghost"
+display_name = "Ghost ship"
+plural = "ghost ships"
+first_night = 4
+hull = 99.0
+travel_time = 25.0
+speed_label = "Medium"
+pay = 0
+special = "ghost"
+art = "ghost"
+radius = 46.0
+weight = 0.0
+has_lantern = false
+description = "Looks like a cog with no lanterns. Hold the beam on it for 3 seconds to banish it for 15 coin. If it reaches the dock, lose 20 fuel."

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "moth"
+display_name = "Moth swarm"
+plural = "Moth swarms"
+first_night = 4
+nerve = 15.0
+speed = 170.0
+speed_label = "Fast"
+fuel_loss = 0.0
+cost = 3.75
+pack = 1
+behavior = "moth"
+art = "moth"
+radius = 40.0
+cue = "moths"
+weight = 1.6
+description = "Flies into the beam and halves its range. Flick the shutter to shake it off, then burn it."

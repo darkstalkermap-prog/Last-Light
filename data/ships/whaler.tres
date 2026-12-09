@@ -1,0 +1,21 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "whaler"
+display_name = "Whaler"
+plural = "whalers"
+first_night = 2
+hull = 3.0
+travel_time = 32.0
+speed_label = "Slow"
+pay = 40
+special = "whaler"
+art = "whaler"
+radius = 52.0
+weight = 1.6
+horn = true
+max_per_night = 2
+description = "Trails blood. Spawns 2 extra creatures while on screen."

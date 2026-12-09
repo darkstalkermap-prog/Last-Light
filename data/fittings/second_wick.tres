@@ -1,0 +1,14 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/fitting_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "second_wick"
+display_name = "Second wick"
+price = 75
+starter = false
+active = true
+uses = 1
+short = "Switch wick once a night"
+description = "Switch wick setting once during the night. Press again within 2 seconds to keep cycling."

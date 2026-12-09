@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "siren"
+display_name = "Siren"
+plural = "Sirens"
+first_night = 3
+nerve = 30.0
+speed = 0.0
+speed_label = "Stationary"
+fuel_loss = 0.0
+cost = 7.5
+pack = 1
+behavior = "siren"
+art = "siren"
+radius = 30.0
+cue = "siren"
+weight = 1.6
+description = "Sits on a far rock and sings. Ships within range lose Bearing twice as fast."

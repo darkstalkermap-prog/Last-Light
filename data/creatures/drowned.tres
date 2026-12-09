@@ -1,0 +1,22 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/creature_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "drowned"
+display_name = "Drowned"
+plural = "Drowned"
+first_night = 1
+nerve = 20.0
+speed = 21.0
+speed_label = "Slow"
+fuel_loss = 8.0
+cost = 5.0
+pack = 1
+behavior = "walker"
+art = "drowned"
+radius = 26.0
+cue = "footsteps"
+weight = 4.0
+description = "Walks out of the surf straight to the door. The basic threat."

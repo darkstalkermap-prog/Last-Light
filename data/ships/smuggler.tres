@@ -1,0 +1,20 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ship_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "smuggler"
+display_name = "Smuggler"
+plural = "smugglers"
+first_night = 3
+hull = 2.0
+travel_time = 25.0
+speed_label = "Medium"
+pay = 50
+special = "smuggler"
+art = "smuggler"
+radius = 42.0
+weight = 1.5
+max_per_night = 2
+description = "Hates the light. Flees with no payment if lit for more than 3 seconds in total. Guide it with short flashes."

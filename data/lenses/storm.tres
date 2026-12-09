@@ -1,0 +1,16 @@
+[gd_resource type="Resource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/lens_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "storm"
+display_name = "Storm glass"
+cone_deg = 12.0
+damage_mult = 1.0
+guide_mult = 1.0
+fuel_mult = 1.2
+price = 115
+starter = false
+short = "2 s afterglow, fuel +20%"
+description = "12° cone with a 2-second afterglow. Where the beam has been keeps working briefly. Fuel burn +20%."
